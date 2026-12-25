@@ -30,6 +30,14 @@ fun GlassButtonExamplePreview() {
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
+        Image(
+            painter = painterResource(R.drawable.wallpaper_light),
+            contentDescription = "Background Wallpaper",
+            modifier = Modifier
+                .layerBackdrop(backdrop)
+                .fillMaxSize(),
+            contentScale = ContentScale.Crop
+        )
         val context = LocalContext.current
         SingleGlassButton(
             onClick = {
@@ -37,8 +45,8 @@ fun GlassButtonExamplePreview() {
             },
             backdrop = backdrop,
             text = "Glass Button Example",
-            tint = Color(0xFF0088FF),
-            surfaceColor = Color.White.copy(alpha = 0.15f)
+            tint = Color.Unspecified,
+            surfaceColor = Color.Unspecified
         )
     }
 }

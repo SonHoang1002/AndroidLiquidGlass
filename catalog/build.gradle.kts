@@ -19,11 +19,27 @@ android {
         androidResources.localeFilters += arrayOf("en")
     }
 
+    signingConfigs {
+        create("release") {
+            val keystorePath = providers.gradleProperty("KEYSTORE_FILE").orNull
+            if (keystorePath != null && file(keystorePath).exists()) {
+                storeFile = file(keystorePath)
+                storePassword = providers.gradleProperty("KEYSTORE_PASSWORD").getOrElse("")
+                keyAlias = providers.gradleProperty("KEY_ALIAS").getOrElse("")
+                keyPassword = providers.gradleProperty("KEY_PASSWORD").getOrElse("")
+            } else {
+                // Fallback ký bằng debug key nếu chưa cung cấp keystore release
+                initWith(getByName("debug"))
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.getByName("release")
             vcsInfo.include = false
         }
     }
