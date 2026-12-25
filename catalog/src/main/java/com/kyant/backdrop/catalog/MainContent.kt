@@ -10,6 +10,7 @@ import com.kyant.backdrop.catalog.destinations.AdaptiveLuminanceGlassContent
 import com.kyant.backdrop.catalog.destinations.BottomTabsContent
 import com.kyant.backdrop.catalog.destinations.ButtonsContent
 import com.kyant.backdrop.catalog.destinations.ControlCenterContent
+import com.kyant.backdrop.catalog.destinations.DemoContent
 import com.kyant.backdrop.catalog.destinations.DialogContent
 import com.kyant.backdrop.catalog.destinations.GlassPlaygroundContent
 import com.kyant.backdrop.catalog.destinations.HomeContent
@@ -30,6 +31,7 @@ fun MainContent() {
     }
 
     when (destination) {
+        CatalogDestination.Demo -> DemoContent()
         CatalogDestination.Home -> HomeContent(onNavigate = { destination = it })
 
         CatalogDestination.Buttons -> ButtonsContent()

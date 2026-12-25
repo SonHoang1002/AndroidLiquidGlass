@@ -1,6 +1,7 @@
 package com.kyant.backdrop.catalog
 
 enum class CatalogDestination {
+    Demo,
     Home,
 
     Buttons,
